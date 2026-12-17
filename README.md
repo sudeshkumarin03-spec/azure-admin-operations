@@ -4,6 +4,8 @@ A practical, end-to-end Azure administration project. It deploys a secured workl
 
 [![terraform]()](workflows/terraform.yml)
 
+[`terraform `](workflows/terraform.yml)
+
 ## What this project covers
 
 | Area | Implementation | Location |
