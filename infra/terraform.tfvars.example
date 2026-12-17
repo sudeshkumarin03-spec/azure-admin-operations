@@ -1,0 +1,21 @@
+# Copy to terraform.tfvars and fill in. Do NOT commit terraform.tfvars.
+project                  = "azops"
+environment              = "dev"
+location                 = "eastus"
+admin_username           = "azureadmin"
+ssh_public_key           = "ssh-ed25519 AAAA...replace-me..."
+admin_public_ip          = "203.0.113.10"
+deploy_windows_vm        = true
+vm_size                  = "Standard_B2s"
+storage_replication_type = "LRS"
+vault_storage_redundancy = "LocallyRedundant"
+backup_retention_days    = 14
+alert_email              = "ops-team@example.com"
+security_contact_email   = "security@example.com"
+ops_group_object_id      = "00000000-0000-0000-0000-000000000000"
+tags = {
+  owner      = "platform-team"
+  costcenter = "lab"
+}
+# Set the Windows password with an environment variable instead:
+#   export TF_VAR_windows_admin_password='Use-A-Strong-Passw0rd!'

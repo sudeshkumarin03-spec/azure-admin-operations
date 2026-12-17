@@ -1,0 +1,5 @@
+// VMs that have not sent a heartbeat in the last 10 minutes
+Heartbeat
+| summarize LastHeartbeat = max(TimeGenerated) by Computer, _ResourceId
+| where LastHeartbeat < ago(10m)
+| order by LastHeartbeat asc

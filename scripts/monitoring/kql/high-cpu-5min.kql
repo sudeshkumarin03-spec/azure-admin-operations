@@ -1,0 +1,6 @@
+// Average CPU per machine in 5-minute bins, above 85%
+Perf
+| where ObjectName == "Processor" and CounterName == "% Processor Time" and InstanceName == "_Total"
+| summarize AvgCPU = avg(CounterValue) by Computer, bin(TimeGenerated, 5m)
+| where AvgCPU > 85
+| order by TimeGenerated desc

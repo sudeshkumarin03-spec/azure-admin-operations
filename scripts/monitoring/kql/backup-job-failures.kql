@@ -1,0 +1,5 @@
+// Azure Backup job failures from vault diagnostics (requires diagnostic setting to Log Analytics)
+AddonAzureBackupJobs
+| where TimeGenerated > ago(7d) and JobStatus == "Failed"
+| project TimeGenerated, JobOperation, BackupItemUniqueId, JobFailureCode, JobStartDateTime
+| order by TimeGenerated desc

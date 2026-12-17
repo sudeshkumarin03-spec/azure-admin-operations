@@ -1,0 +1,7 @@
+// Failed SSH password attempts per host and source address (brute-force indicator)
+Syslog
+| where TimeGenerated > ago(1h)
+| where Facility in ("auth", "authpriv") and SyslogMessage has "Failed password"
+| parse SyslogMessage with * "from " SourceIP " port" *
+| summarize Attempts = count() by Computer, SourceIP
+| order by Attempts desc

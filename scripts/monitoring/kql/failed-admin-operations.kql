@@ -1,0 +1,5 @@
+// Failed control-plane operations in the last 24 hours (who, what, where)
+AzureActivity
+| where TimeGenerated > ago(24h) and ActivityStatusValue == "Failure"
+| project TimeGenerated, Caller, OperationNameValue, ResourceGroup, _ResourceId
+| order by TimeGenerated desc
