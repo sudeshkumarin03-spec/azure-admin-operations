@@ -37,7 +37,7 @@ flowchart LR
 
 ```
 azure-admin-operations/
-├── .github/workflows/terraform.yml     CI: validate, plan on PR, apply on main (approval)
+├── workflows/terraform.yml     CI: validate, plan on PR, apply on main (approval)
 ├── infra/                              Terraform (azurerm 4.x)
 │   ├── providers.tf                    Provider and remote state backend
 │   ├── variables.tf                    Inputs with validation
